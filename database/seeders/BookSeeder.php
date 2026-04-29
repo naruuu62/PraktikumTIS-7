@@ -25,7 +25,18 @@ class BookSeeder extends Seeder
                 'author' => 'Andrew Hunt',
                 'year' => 1999,
                 'description' => 'Programming principles'
-            ]]);
+            ]
+        ]);
 
+        // Generate 20 dummy books
+        $faker = \Faker\Factory::create('id_ID');
+        for ($i = 0; $i < 20; $i++) {
+            DB::table('books')->insert([
+                'title' => rtrim($faker->sentence(rand(3, 5)), '.'),
+                'author' => $faker->name(),
+                'year' => $faker->year(),
+                'description' => $faker->paragraph(2)
+            ]);
+        }
     }
 }

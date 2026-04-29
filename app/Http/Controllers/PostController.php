@@ -6,7 +6,7 @@ class PostController extends Controller
 {
     public function createPost(Request $request)
     {
-        $post = Post::create(['content' => $request->content, ]);
+        $post = Post::query()->create(['content' => $request->content, ]);
         return response()->json(['success' => true, 'message' => 'New post created', 'data' => ['post' => $post]
 
         ]);

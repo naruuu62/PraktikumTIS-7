@@ -6,7 +6,7 @@ class CommentController extends Controller
 {
     public function createComment(Request $request)
     {
-        $comment = Comment::create([
+        $comment = Comment::query()->create([
 
 
             'review' => $request->review, 'post_id' => $request->post_id, ]);

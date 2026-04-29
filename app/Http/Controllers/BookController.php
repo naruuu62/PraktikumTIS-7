@@ -70,7 +70,7 @@ class BookController extends Controller
     {
         try {
 
-            $book = Book::create([
+            $book = Book::query()->create([
                 'title' => $request->title,
                 'author' => $request->author,
                 'year' => $request->year,
